@@ -20,7 +20,7 @@ const sidebarSections = [
     ],
   },
   {
-    title: "Brands",
+    title: "Featured Brands",
     items: [
       { label: "Apple", href: "/products?search=apple" },
       { label: "Samsung", href: "/products?search=samsung" },
@@ -34,22 +34,32 @@ export default function ProductSidebar() {
   return (
     <aside
       aria-label="Product navigation"
-      className="w-full shrink-0 rounded-xl border border-slate-200 bg-white p-6 lg:w-64"
+      className="w-full shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-24 lg:w-72"
     >
-      <div className="space-y-6">
+      <div className="bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-900 px-6 py-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-400">
+          Directory
+        </p>
+        <h2 className="mt-0.5 text-base font-bold text-white">
+          Browse Catalog
+        </h2>
+      </div>
+
+      <div className="space-y-6 p-6">
         {sidebarSections.map((section) => (
           <div key={section.title}>
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-teal-700">
               {section.title}
-            </h2>
-            <ul className="mt-3 space-y-1.5">
+            </h3>
+            <ul className="mt-2.5 space-y-1">
               {section.items.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="block rounded-md px-2.5 py-1.5 text-sm text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                    className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-all hover:bg-gradient-to-r hover:from-emerald-50 hover:to-cyan-50 hover:text-emerald-800"
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    <span className="text-xs text-slate-400">&rsaquo;</span>
                   </Link>
                 </li>
               ))}
