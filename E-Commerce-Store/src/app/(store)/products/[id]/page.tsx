@@ -14,11 +14,15 @@ export const revalidate = 60;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const result = await getProducts({ limit: 5 });
+  try {
+    const result = await getProducts({ limit: 5 });
 
-  return result.data.map((product) => ({
-    id: String(product.id),
-  }));
+    return result.data.map((product) => ({
+      id: String(product.id),
+    }));
+  } catch {
+    return [];
+  }
 }
 
 interface ProductDetailPageProps {

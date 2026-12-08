@@ -193,7 +193,7 @@ export async function patchProduct(
         (typeof existing.price === "number" ? existing.price : 0),
       category: partialData.category ?? existing.category,
       stock: partialData.stock ?? existing.stock,
-      image: partialData.image ?? existing.image,
+      image: partialData.image ?? existing.image ?? "/images/logo.png",
     });
   }
 
