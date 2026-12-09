@@ -72,11 +72,10 @@ export default function ProductFilters({
   return (
     <div className="mt-8 space-y-6">
       {/* Client-Side Search & Filter Controls */}
-      <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-slate-50 via-emerald-50/40 to-cyan-50/40 p-5">
+      <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-            Instant Search &amp; Filtering (Current Page:{" "}
-            {initialProducts.length} items)
+          <p className="text-xs font-semibold uppercase tracking-wider text-gray-600">
+            Search &amp; Filter ({initialProducts.length} items)
           </p>
           {(searchQuery ||
             selectedCategory !== "all" ||
@@ -182,34 +181,34 @@ export default function ProductFilters({
               <Link
                 key={product.id}
                 href={`/products/${product.id}`}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-950/5"
+                className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 hover:border-gray-400"
               >
                 <div>
-                  <div className="relative h-44 w-full overflow-hidden rounded-xl bg-slate-100">
+                  <div className="relative h-44 w-full overflow-hidden rounded-md bg-gray-100">
                     <Image
                       src={imageSrc}
                       alt={product.name}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover"
                     />
                   </div>
-                  <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                  <p className="mt-3 text-xs font-medium uppercase text-gray-500">
                     {product.brand} · {product.category}
                   </p>
-                  <h2 className="mt-1 line-clamp-1 text-base font-bold text-slate-900 group-hover:text-emerald-700">
+                  <h2 className="mt-1 line-clamp-1 text-base font-semibold text-gray-900">
                     {product.name}
                   </h2>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-1 line-clamp-2 text-xs text-gray-600">
                     {product.description}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-sm">
-                  <span className="rounded-lg bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 px-2.5 py-1 text-xs font-bold text-emerald-800">
+                <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 text-sm">
+                  <span className="font-semibold text-gray-900">
                     {formatPrice(product.price)}
                   </span>
-                  <span className="text-xs font-medium text-slate-500">
+                  <span className="text-xs text-gray-500">
                     ★ {Number(product.rating).toFixed(1)} · Stock: {product.stock}
                   </span>
                 </div>

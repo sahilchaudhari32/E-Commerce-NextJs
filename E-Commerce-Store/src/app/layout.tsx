@@ -15,9 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "E-Commerce-Store | Modern Curated Marketplace",
-  description:
-    "Modern E-Commerce Storefront built with Next.js App Router, Tailwind CSS, and Express REST API",
+  title: "E-Commerce-Store",
+  description: "Simple E-Commerce Store built with Next.js",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-slate-50 text-slate-900 selection:bg-emerald-500/20 selection:text-emerald-900">
+      <body className="flex min-h-full flex-col bg-gray-50 text-gray-900">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
