@@ -30,7 +30,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Link href="/" className="flex items-center gap-3">
           <Image
-            src="/images/logo.png"
+            src="https://img.freepik.com/premium-photo/3d-logo_988302-2569.jpg"
             alt={`${storeName} logo`}
             width={36}
             height={36}

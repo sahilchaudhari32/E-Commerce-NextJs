@@ -16,7 +16,23 @@ export interface AdminAuthResult {
  * - In production, replace this with verified session/JWT and RBAC checks.
  */
 export async function requireAdmin(): Promise<AdminAuthResult> {
-  // Server-only environment toggle (defaults to authorized in dev demo unless explicitly disabled)
+  const cookieStore = await cookies();
+
+  // If ADMIN_SECRET is configured, require a matching server-side admin_session cookie
+  const adminSecret = process.env.ADMIN_SECRET?.trim();
+  if (adminSecret) {
+    const sessionCookie = cookieStore.get("admin_session")?.value;
+    if (sessionCookie !== adminSecret) {
+      return {
+        authorized: false,
+        status: 401,
+        message: "Unauthorized: valid admin session is required.",
+      };
+    }
+    return { authorized: true };
+  }
+
+  // Explicitly disabled via environment toggle
   if (process.env.ADMIN_DEMO_AUTHORIZED === "false") {
     return {
       authorized: false,
@@ -25,8 +41,19 @@ export async function requireAdmin(): Promise<AdminAuthResult> {
     };
   }
 
+  // Fail closed in production unless explicitly opted into demo mode
+  if (
+    process.env.NODE_ENV === "production" &&
+    process.env.ADMIN_DEMO_AUTHORIZED !== "true"
+  ) {
+    return {
+      authorized: false,
+      status: 401,
+      message: "Unauthorized: admin access is disabled in production.",
+    };
+  }
+
   // Optional server-side cookie check for testing unauthenticated (401) or unauthorized (403) states
-  const cookieStore = await cookies();
   const roleCookie = cookieStore.get("admin_demo_role")?.value;
 
   if (roleCookie === "unauthenticated") {

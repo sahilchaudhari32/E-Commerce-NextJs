@@ -109,7 +109,6 @@ export default async function AdminProductsPage({
           </table>
         </div>
 
-        {/* Pagination */}
         {pagination.totalPages > 0 && (
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
             <p className="text-sm text-slate-600">

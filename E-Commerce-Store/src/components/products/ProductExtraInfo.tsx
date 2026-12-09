@@ -7,7 +7,6 @@ interface ProductExtraInfoProps {
 export default async function ProductExtraInfo({
   product,
 }: ProductExtraInfoProps) {
-  // Development-only delay to demonstrate Suspense fallback behavior
   if (process.env.NODE_ENV === "development") {
     await new Promise((resolve) => setTimeout(resolve, 400));
   }

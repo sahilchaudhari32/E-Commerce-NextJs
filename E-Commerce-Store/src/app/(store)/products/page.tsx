@@ -110,10 +110,8 @@ export default async function ProductsPage({
         </div>
       </div>
 
-      {/* Client-Side Search & Filtering */}
       <ProductFilters initialProducts={productList} />
 
-      {/* Server-Side Pagination */}
       {pagination.totalPages > 0 && (
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-gray-200 pt-5">
           <p className="text-sm text-gray-600">

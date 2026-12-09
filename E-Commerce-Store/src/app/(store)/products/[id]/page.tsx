@@ -56,7 +56,6 @@ export default async function ProductDetailPage({
         Dynamic Product Route · Server Component
       </p>
 
-      {/* Server-rendered product details composed inside a Client Component via children */}
       <InteractiveWrapper>
         <div className="grid gap-8 md:grid-cols-[240px_1fr]">
           <div className="relative h-60 w-full overflow-hidden rounded-lg border border-slate-200 bg-white">
@@ -101,7 +100,6 @@ export default async function ProductDetailPage({
         </div>
       </InteractiveWrapper>
 
-      {/* Suspense-based asynchronous section */}
       <Suspense
         fallback={
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-500">
@@ -112,7 +110,6 @@ export default async function ProductDetailPage({
         <ProductExtraInfo product={product} />
       </Suspense>
 
-      {/* Interactive Client Components receiving serializable props from Server */}
       <div className="space-y-6 border-t border-slate-200 pt-8">
         {product.variants && product.variants.length > 0 && (
           <VariantSelector variants={product.variants} />

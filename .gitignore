@@ -4,10 +4,20 @@ node_modules/
 # Next.js build output
 .next/
 out/
+build/
 
-# Environment files
+# Environment & confidential files
 .env
-.env*.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+.vercel
 
 # Logs
 *.log

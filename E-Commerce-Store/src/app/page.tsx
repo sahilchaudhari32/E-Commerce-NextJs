@@ -33,7 +33,7 @@ export default function Home() {
 
   return (
     <div>
-      {/* Simple Hero Section */}
+
       <section className="border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -57,13 +57,13 @@ export default function Home() {
               href="/categories"
               className="rounded-md border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
             >
-              View Categories
+              View Categorie
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
+
       <section className="mx-auto max-w-6xl px-6 py-12">
         <div className="flex items-center justify-between border-b border-gray-200 pb-4">
           <h2 className="text-2xl font-bold text-gray-900">
