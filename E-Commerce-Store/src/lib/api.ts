@@ -1,5 +1,4 @@
-import fs from "fs";
-import path from "path";
+import localProductsData from "@/data/product.json";
 import type {
   Product,
   ProductDetailApiResponse,
@@ -11,18 +10,7 @@ function getApiBaseUrl(): string {
 }
 
 function readLocalProductsFallback(): Product[] {
-  const candidates = [
-    path.resolve(process.cwd(), "..", "server", "data", "product.json"),
-    path.resolve(process.cwd(), "server", "data", "product.json"),
-  ];
-  for (const filePath of candidates) {
-    if (fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
-      const raw = fs.readFileSync(/*turbopackIgnore: true*/ filePath, "utf-8");
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    }
-  }
-  return [];
+  return Array.isArray(localProductsData) ? (localProductsData as Product[]) : [];
 }
 
 export interface FetchProductsParams {
